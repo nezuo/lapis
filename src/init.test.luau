@@ -1158,4 +1158,47 @@ return function(x)
 		document:close():expect()
 		verifyMetadata()
 	end)
+
+	x.nested("regression tests", function(context)
+		x.test("onGameClose should wait for the lock to remove when validate fails", function(context)
+			local collection = context.lapis.createCollection("collection", {
+				validate = function(data)
+					return typeof(data.apples) == "number", "apples should be a number"
+				end,
+				defaultData = { apples = 20 },
+				freezeData = false,
+			})
+
+			local document = collection:load("document"):expect()
+
+			document:read().apples = nil
+
+			context.dataStoreService.yield:startYield()
+
+			local thread = task.spawn(function()
+				context.lapis.autoSave:onGameClose()
+			end)
+
+			task.wait(0.1)
+
+			context.dataStoreService.yield:stopYield()
+			context.dataStoreService.yield:startYield()
+
+			shouldThrow(function()
+				document:close():expect()
+			end)
+
+			task.wait(0.1)
+
+			assert(coroutine.status(thread) == "suspended", "onGameClose didn't wait for locks to be removed")
+
+			context.dataStoreService.yield:stopYield()
+
+			task.wait(0.1)
+
+			assert(coroutine.status(thread) == "dead", "")
+
+			context.expectUnlocked("collection", "document")
+		end)
+	end)
 end

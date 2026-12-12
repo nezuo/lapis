@@ -2,6 +2,8 @@ local Error = require(script.Parent.Error)
 local Promise = require(script.Parent.Parent.Promise)
 local Throttle = require(script.Throttle)
 
+local function ignoreRejection() end
+
 local Data = {}
 Data.__index = Data
 
@@ -25,8 +27,8 @@ function Data:waitForOngoingSave(dataStore, key)
 	local ongoingSave = self.ongoingSaves[dataStore][key]
 
 	return Promise.allSettled({
-		ongoingSave.promise,
-		if ongoingSave.pendingSave ~= nil then ongoingSave.pendingSave.promise else nil,
+		ongoingSave.promise:catch(ignoreRejection),
+		if ongoingSave.pendingSave ~= nil then ongoingSave.pendingSave.promise:catch(ignoreRejection) else nil,
 	})
 end
 
@@ -36,10 +38,10 @@ function Data:waitForOngoingSaves()
 	for _, ongoingSaves in self.ongoingSaves do
 		for _, ongoingSave in ongoingSaves do
 			if ongoingSave.pendingSave ~= nil then
-				table.insert(promises, ongoingSave.pendingSave.promise)
+				table.insert(promises, ongoingSave.pendingSave.promise:catch(ignoreRejection))
 			end
 
-			table.insert(promises, ongoingSave.promise)
+			table.insert(promises, ongoingSave.promise:catch(ignoreRejection))
 		end
 	end
 

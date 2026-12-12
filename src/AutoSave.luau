@@ -49,14 +49,12 @@ function AutoSave:onGameClose()
 		end
 	end)
 		:andThen(function()
-			return Promise.allSettled({
-				self.data:waitForOngoingSaves(),
-				Promise.try(function()
-					while self.ongoingRemoveLocks > 0 do
-						task.wait()
-					end
-				end),
-			})
+			return self.data:waitForOngoingSaves()
+		end)
+		:andThen(function()
+			while self.ongoingRemoveLocks > 0 do
+				task.wait()
+			end
 		end)
 		:await()
 end
