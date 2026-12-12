@@ -1,3 +1,7 @@
+## Warning
+
+I no longer use or maintain Lapis.
+
 # Lapis
 A Roblox DataStore abstraction that offers:
 - **Session Locking** - Documents can only be accessed from one server at a time. This prevents some bugs and duping methods.
