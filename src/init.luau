@@ -15,6 +15,7 @@ export type DataStoreService = {
 
 export type PartialLapisConfig = {
 	saveAttempts: number?,
+	saveRetryDelay: number?,
 	loadAttempts: number?,
 	loadRetryDelay: number?,
 	showRetryWarnings: boolean?,
@@ -56,6 +57,7 @@ local Lapis = {}
 	@interface PartialLapisConfig
 	@within Lapis
 	.saveAttempts number? -- Max save/close retry attempts
+	.saveRetryDelay number? -- Seconds between save/close attempts
 	.loadAttempts number? -- Max load retry attempts
 	.loadRetryDelay number? -- Seconds between load attempts
 	.showRetryWarnings boolean? -- Show warning on retry
@@ -79,6 +81,7 @@ local Lapis = {}
 	-- The default config values:
 	{
 		saveAttempts = 5,
+		saveRetryDelay = 1,
 		loadAttempts = 20,
 		loadRetryDelay = 1,
 		showRetryWarnings = true,

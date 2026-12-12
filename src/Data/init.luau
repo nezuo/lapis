@@ -68,13 +68,16 @@ function Data:save(dataStore, key, transform)
 
 	if ongoingSave == nil then
 		local attempts = self.config:get("saveAttempts")
-		local promise = self.throttle:updateAsync(dataStore, key, transform, false, attempts):finally(function()
-			self.ongoingSaves[dataStore][key] = nil
+		local retryDelay = self.config:get("saveRetryDelay")
+		local promise = self.throttle
+			:updateAsync(dataStore, key, transform, false, attempts, retryDelay)
+			:finally(function()
+				self.ongoingSaves[dataStore][key] = nil
 
-			if next(self.ongoingSaves[dataStore]) == nil then
-				self.ongoingSaves[dataStore] = nil
-			end
-		end)
+				if next(self.ongoingSaves[dataStore]) == nil then
+					self.ongoingSaves[dataStore] = nil
+				end
+			end)
 
 		if promise:getStatus() == Promise.Status.Started then
 			self.ongoingSaves[dataStore][key] = { promise = promise }
@@ -117,8 +120,9 @@ function Data:removeLock(dataStore, key, lockIdToRemove)
 	end
 
 	local attempts = self.config:get("saveAttempts")
+	local retryDelay = self.config:get("saveRetryDelay")
 
-	return self.throttle:updateAsync(dataStore, key, transform, false, attempts)
+	return self.throttle:updateAsync(dataStore, key, transform, false, attempts, retryDelay)
 end
 
 function Data:remove(dataStore, key)

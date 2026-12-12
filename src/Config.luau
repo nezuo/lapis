@@ -7,6 +7,7 @@ function Config.new()
 	return setmetatable({
 		config = {
 			saveAttempts = 5,
+			saveRetryDelay = 1,
 			loadAttempts = 20,
 			loadRetryDelay = 1,
 			showRetryWarnings = true,

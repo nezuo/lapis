@@ -1,6 +1,7 @@
 # Lapis Changelog
 
 ## Unreleased Changes
+* Failed saves now wait a second between retries (was 1 frame before).
 * Fix edge case where document gets locked but UpdateAsync reports an error and the document can't load.
 * Fix noYield not working since iterators can yield in Luau now.
 
