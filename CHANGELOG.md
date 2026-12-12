@@ -1,6 +1,8 @@
 # Lapis Changelog
 
 ## Unreleased Changes
+
+## 0.3.5 - Decemeber 11, 2026
 * Fix server closing before some lock release attempts.
 * Failed saves now wait a second between retries (was 1 frame before).
 * Fix edge case where document gets locked but UpdateAsync reports an error and the document can't load.
