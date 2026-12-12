@@ -1,6 +1,7 @@
 # Lapis Changelog
 
 ## Unreleased Changes
+* Fix edge case where document gets locked but UpdateAsync reports an error and the document can't load.
 * Fix noYield not working since iterators can yield in Luau now.
 
 ## 0.3.4 - February 11, 2025

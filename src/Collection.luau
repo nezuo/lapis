@@ -104,8 +104,11 @@ function Collection:load(key, defaultUserIds)
 				return "succeed", data, defaultUserIds
 			end
 
+			-- A previous attempt's UpdateAsync can write our lockId but still throw an error.
+			-- The retry would see our own lockId, so it's treated as unlocked.
 			if
 				value.lockId ~= nil
+				and value.lockId ~= lockId
 				and (DateTime.now().UnixTimestampMillis - keyInfo.UpdatedTime) / 1000 < LOCK_EXPIRE
 			then
 				return "retry", Error.new("SessionLocked", "Could not acquire lock")
