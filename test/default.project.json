@@ -10,7 +10,7 @@
     "ReplicatedStorage": {
       "Packages": {
         "Lapis": {
-          "$path": "../"
+          "$path": "../default.project.json"
         },
         "$path": "../Packages"
       },

@@ -14,7 +14,7 @@ dependencies = []
 
 [[package]]
 name = "nezuo/lapis"
-version = "0.3.2"
+version = "0.3.4"
 dependencies = [["Promise", "evaera/promise@4.0.0"], ["DataStoreServiceMock", "nezuo/data-store-service-mock@0.3.7"], ["Midori", "nezuo/midori@0.1.4"]]
 
 [[package]]

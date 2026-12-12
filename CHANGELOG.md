@@ -1,6 +1,7 @@
 # Lapis Changelog
 
 ## Unreleased Changes
+* Fix noYield not working since iterators can yield in Luau now.
 
 ## 0.3.4 - February 11, 2025
 * The document's key is now passed as a second argument to migrations.
